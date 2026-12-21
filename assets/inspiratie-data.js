@@ -13,11 +13,19 @@
 //     static copy in inspiratie.html and the piece list in sitemap.xml, and warns about missing images/PDFs.
 //   The page address comes from the series name + label. Changing a label later changes the
 //   address; the script then turns the old page into a redirect, so old links keep working.
+//
+// Series options (all optional):
+//   latestOnly: true → only the newest piece of the series is shown. Older pieces stay in ITEMS
+//                      (history), but get no page of their own: their old address forwards to
+//                      the newest piece, and they are left out of "Meer uit deze reeks",
+//                      sitemap.xml and llms.txt.
+//   cardName / cardMeta / cardPhoto → title, line under the title and photo of the series' tile
+//                      on inspiratie.html (default: name, "<count> <unit> · <first>–<last year>", photo).
 
 var SERIES = {
-  energie: { key: 'energie', name: 'Bewust-zijn met energie', unit: 'edities', color: '#A1565B', photo: 'assets/meditatie-clouds.webp', ctaTitle: 'Doe mee met de volgende editie', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda' },
-  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda' },
-  nb: { key: 'nb', name: 'Nieuwsbrief', unit: 'nummers', color: '#1F3864', photo: 'assets/hero-china.webp', ctaTitle: 'Ontvang de nieuwsbrief', cta: 'Aanmelden', ctaHref: 'contact.html' }
+  energie: { key: 'energie', name: 'Bewust-zijn met energie', unit: 'edities', color: '#A1565B', photo: 'assets/meditatie-clouds.webp', ctaTitle: 'Doe mee met de volgende editie', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, cardMeta: 'Sinds 2023 meerdere edities' },
+  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, cardMeta: 'Al jarenlang een vertrouwde cursus' },
+  nb: { key: 'nb', name: 'Nieuwsbrief', unit: 'nummers', color: '#1F3864', photo: 'assets/hero-china.webp', ctaTitle: 'Ontvang de nieuwsbrief', cta: 'Aanmelden', ctaHref: 'contact.html', cardName: 'Nieuwsbrieven & blogs', cardMeta: 'Laat je inspireren', cardPhoto: 'assets/china-pad.webp' }
 };
 var ITEMS = [
   ['e7','energie','28 juni 2026',2026,'energie-28juni-2026','energie-28-juni-2026'],
@@ -44,6 +52,14 @@ var ITEMS = [
   ['n4','nb','Augustus 2022',2022,'nb-augustus','nieuwsbrief-augustus-2022'],
   ['n3','nb','April 2022',2022,'nb-april','nieuwsbrief-april-2022']
 ].map(([id, s, label, year, img, pdf]) => ({ id, s, label, year, img: 'assets/insp/' + img + (/\.\w+$/.test(img) ? '' : '.webp'), pdf: pdf ? 'assets/pdf/' + pdf + '.pdf' : null, href: 'inspiratie-' + slug(SERIES[s].name + ' ' + label) + '.html' }));
+
+// shown: the piece has its own page. page: where a link to this piece goes (its own page, or for an
+// older piece of a latestOnly series the newest piece of that series).
+ITEMS.forEach(function (i) {
+  var newest = ITEMS.filter(function (j) { return j.s === i.s; })[0];
+  i.shown = !SERIES[i.s].latestOnly || i === newest;
+  i.page = i.shown ? i.href : newest.href;
+});
 
 // 'Ontdek de sleutels tot geluk Editie 2025' → 'ontdek-de-sleutels-tot-geluk-editie-2025'
 function slug(text) {

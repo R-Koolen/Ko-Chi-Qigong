@@ -68,9 +68,12 @@
       var s = SERIES[key];
       var its = ITEMS.filter(function (i) { return i.s === s.key; });
       var ys = its.map(function (i) { return i.year; });
+      // the tile: cardName/cardMeta/cardPhoto when the series sets them (see inspiratie-data.js)
       return Object.assign({}, s, {
+        name: s.cardName || s.name,
+        photo: s.cardPhoto || s.photo,
         items: its,
-        meta: its.length + ' ' + s.unit + ' · ' + Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys),
+        meta: s.cardMeta || its.length + ' ' + s.unit + ' · ' + Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys),
         latest: its[0],
         latestLabel: s.name + ': ' + its[0].label
       });
@@ -101,6 +104,8 @@
     // the ones from before, when all pieces shared one address.
     track('inspiratie-bekeken', { stuk: item.id, serie: s.name, titel: item.label });
     var state = { pdfLoading: true, pdfError: false };
+    // "Meer uit deze reeks": all other pieces of the series, newest first (like ITEMS)
+    var related = ITEMS.filter(function (i) { return i.s === item.s && i.id !== item.id && i.shown; });
     var render = function () {
       bind(main, {
         item: item,
@@ -108,7 +113,8 @@
         hasPdf: !!item.pdf && !state.pdfError,
         noPdf: !item.pdf || state.pdfError,
         pdfLoading: state.pdfLoading,
-        related: ITEMS.filter(function (i) { return i.s === item.s && i.id !== item.id; }).slice(0, 8),
+        related: related,
+        hasRelated: related.length > 0,
         tagStyle: { fontSize: '12px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: s.color }
       });
     };

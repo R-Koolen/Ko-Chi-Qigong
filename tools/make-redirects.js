@@ -12,14 +12,15 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 
-// piece('n3') → that piece's own page (inspiratie-….html), looked up in assets/inspiratie-data.js
+// piece('n3') → that piece's own page (inspiratie-….html), looked up in assets/inspiratie-data.js;
+// for an older piece of a latestOnly series: the newest piece of that series
 const vm = require('vm');
 const data = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/inspiratie-data.js'), 'utf8') + '\nthis.ITEMS = ITEMS;', data);
 const piece = (id) => {
   const item = data.ITEMS.find((i) => i.id === id);
   if (!item) throw new Error('piece ' + id + ' is not in assets/inspiratie-data.js');
-  return item.href;
+  return item.page;
 };
 
 // old path (without slashes)  →  new page (relative to the site root)

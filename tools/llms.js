@@ -53,7 +53,7 @@ function writeLlms() {
   for (const key of Object.keys(data.SERIES)) {
     const s = data.SERIES[key];
     out += '\n## Inspiratie: ' + s.name + '\n\n' + (SERIES_INTRO[key] ? SERIES_INTRO[key] + '\n\n' : '');
-    out += data.ITEMS.filter((i) => i.s === key).map((i) => {
+    out += data.ITEMS.filter((i) => i.s === key && i.shown).map((i) => {
       // the piece page's description is "Series, label: first sentences…"; keep the sentences
       const prefix = s.name + ', ' + i.label + ': ';
       const desc = fs.existsSync(path.join(root, i.href)) ? pageInfo(i.href).description : '';
