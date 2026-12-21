@@ -21,13 +21,16 @@
 //                      sitemap.xml and llms.txt.
 //   cardName / cardMeta / cardPhoto → title, line under the title and photo of the series' tile
 //                      on inspiratie.html (default: name, "<count> <unit> · <first>–<last year>", photo).
+//   hideLabel: true → the piece page shows the series name as its heading instead of the label
+//                      (e.g. no "Editie 2025" above the PDF). Title and address still use the label.
 
 var SERIES = {
   energie: { key: 'energie', name: 'Bewust-zijn met energie', unit: 'edities', color: '#A1565B', photo: 'assets/meditatie-clouds.webp', ctaTitle: 'Doe mee met de volgende editie', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, cardMeta: 'Sinds 2023 meerdere edities' },
-  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, cardMeta: 'Al jarenlang een vertrouwde cursus' },
+  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, hideLabel: true, cardMeta: 'Al jarenlang een vertrouwde cursus' },
   nb: { key: 'nb', name: 'Nieuwsbrief', unit: 'nummers', color: '#1F3864', photo: 'assets/hero-china.webp', ctaTitle: 'Ontvang de nieuwsbrief', cta: 'Aanmelden', ctaHref: 'contact.html', cardName: 'Nieuwsbrieven & blogs', cardMeta: 'Laat je inspireren', cardPhoto: 'assets/china-pad.webp' }
 };
 var ITEMS = [
+  ['n14','nb','Een bijzondere ontmoeting',2026,'nb-bijzondere-ontmoeting','nieuwsbrief-een-bijzondere-ontmoeting'],
   ['e7','energie','28 juni 2026',2026,'energie-28juni-2026','energie-28-juni-2026'],
   ['n10','nb','Het zaadje',2026,'nb-zaadje-hq','nieuwsbrief-het-zaadje'],
   ['e6','energie','26 april 2026',2026,'energie-26april-2026','energie-26-april-2026'],
@@ -59,6 +62,9 @@ ITEMS.forEach(function (i) {
   var newest = ITEMS.filter(function (j) { return j.s === i.s; })[0];
   i.shown = !SERIES[i.s].latestOnly || i === newest;
   i.page = i.shown ? i.href : newest.href;
+  // heading on the piece page: the label, or with hideLabel the series name (and no tag above it)
+  i.heading = SERIES[i.s].hideLabel ? SERIES[i.s].name : i.label;
+  i.showTag = !SERIES[i.s].hideLabel;
 });
 
 // 'Ontdek de sleutels tot geluk Editie 2025' → 'ontdek-de-sleutels-tot-geluk-editie-2025'

@@ -240,8 +240,8 @@
   </div>
   <div class="d-mainGridStyle">
     <article style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-      <span class="d-tagStyle" data-bind-style="tagStyle"><span data-bind="series.name">Nieuwsbrief</span></span>
-      <h1 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-weight: 700; letter-spacing: 0.05em; font-size: 34px; line-height: 1.2; color: #1F3864;"><span data-bind="item.label">Januari 2024</span></h1>
+      <x-if data-if="item.showTag"><span class="d-tagStyle" data-bind-style="tagStyle"><span data-bind="series.name">Nieuwsbrief</span></span></x-if>
+      <h1 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-weight: 700; letter-spacing: 0.05em; font-size: 34px; line-height: 1.2; color: #1F3864;"><span data-bind="item.heading">Januari 2024</span></h1>
       <x-if data-if="hasPdf">
         <x-if data-if="pdfLoading">
           <div style="width: 100%; aspect-ratio: 1 / 1.3; margin-top: 16px; border-radius: 10px; background: rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; font-size: 14px;">PDF laden…</div>
@@ -404,6 +404,11 @@
           <span style="font-size: 13px; font-weight: 600; line-height: 1.3;"><span data-bind="it.label"></span></span>
         </a>
       </template>
+        <a class="hv2" href="inspiratie-nieuwsbrief-een-bijzondere-ontmoeting.html" data-bind-href="it.href" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1F3864;">
+          <img loading="lazy" src="assets/insp/nb-bijzondere-ontmoeting.webp" data-bind-src="it.img" alt="Een bijzondere ontmoeting" data-bind-alt="it.label" style="display: block; width: 100%; aspect-ratio: 8 / 3; object-fit: contain; background: #ffffff; padding: 8px; box-sizing: border-box;">
+          <span style="font-size: 13px; font-weight: 600; line-height: 1.3;"><span data-bind="it.label">Een bijzondere ontmoeting</span></span>
+        </a>
+      
         <a class="hv2" href="inspiratie-nieuwsbrief-het-zaadje.html" data-bind-href="it.href" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1F3864;">
           <img loading="lazy" src="assets/insp/nb-zaadje-hq.webp" data-bind-src="it.img" alt="Het zaadje" data-bind-alt="it.label" style="display: block; width: 100%; aspect-ratio: 8 / 3; object-fit: contain; background: #ffffff; padding: 8px; box-sizing: border-box;">
           <span style="font-size: 13px; font-weight: 600; line-height: 1.3;"><span data-bind="it.label">Het zaadje</span></span>
