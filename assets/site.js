@@ -110,6 +110,14 @@
       .then(function (r) { if (!r || r.ok !== true) throw new Error((r && r.error) || 'failed'); });
   }
 
+  // A sign-up link can tick checkboxes in advance: contact.html?aanmelden=sleutels-geluk#inschrijven
+  // ticks the checkbox with value="sleutels-geluk" (several: ?aanmelden=nieuwsbrief,nature-qigong).
+  // Use the checkbox's value, not the agenda id (they differ for sleutels-geluk).
+  var signUp = (new URLSearchParams(location.search).get('aanmelden') || '').split(',').map(function (v) { return v.trim(); });
+  document.querySelectorAll('input[type="checkbox"][name="inschrijving"]').forEach(function (box) {
+    if (signUp.indexOf(box.value) !== -1) box.checked = true;
+  });
+
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     // Spam trap: a field people never see (off-screen, skipped by Tab and screen readers).
     // Bots that fill in every field give themselves away.

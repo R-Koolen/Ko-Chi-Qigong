@@ -25,9 +25,9 @@
 //                      (e.g. no "Editie 2025" above the PDF). Title and address still use the label.
 
 var SERIES = {
-  energie: { key: 'energie', name: 'Bewust-zijn met energie', unit: 'edities', color: '#A1565B', photo: 'assets/meditatie-clouds.webp', ctaTitle: 'Doe mee met de volgende editie', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, cardMeta: 'Sinds 2023 meerdere edities' },
-  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'voor-particulieren.html#Agenda', latestOnly: true, hideLabel: true, cardMeta: 'Al jarenlang een vertrouwde cursus' },
-  nb: { key: 'nb', name: 'Nieuwsbrief', unit: 'nummers', color: '#1F3864', photo: 'assets/hero-china.webp', ctaTitle: 'Ontvang de nieuwsbrief', cta: 'Aanmelden', ctaHref: 'contact.html', cardName: 'Nieuwsbrieven & blogs', cardMeta: 'Laat je inspireren', cardPhoto: 'assets/china-pad.webp' }
+  energie: { key: 'energie', name: 'Bewust-zijn met energie', unit: 'edities', color: '#A1565B', photo: 'assets/meditatie-clouds.webp', ctaTitle: 'Doe mee met de volgende editie', cta: 'Schrijf je in', ctaHref: 'contact.html?aanmelden=bewust-zijn-met-energie#inschrijven', latestOnly: true, cardMeta: 'Sinds 2023 meerdere edities' },
+  geluk: { key: 'geluk', name: 'Ontdek de sleutels tot geluk', unit: 'edities', color: '#5b739e', photo: 'assets/strandpalen-beach.webp', ctaTitle: 'Doe mee met de volgende cursus', cta: 'Schrijf je in', ctaHref: 'contact.html?aanmelden=sleutels-geluk#inschrijven', latestOnly: true, hideLabel: true, cardMeta: 'Al jarenlang een vertrouwde cursus' },
+  nb: { key: 'nb', name: 'Nieuwsbrief', unit: 'nummers', color: '#1F3864', photo: 'assets/hero-china.webp', ctaTitle: 'Ontvang de nieuwsbrief', cta: 'Aanmelden', ctaHref: 'contact.html?aanmelden=nieuwsbrief#inschrijven', cardName: 'Nieuwsbrieven & blogs', cardMeta: 'Laat je inspireren', cardPhoto: 'assets/china-pad.webp' }
 };
 var ITEMS = [
   ['n14','nb','Een bijzondere ontmoeting',2026,'nb-bijzondere-ontmoeting','nieuwsbrief-een-bijzondere-ontmoeting'],
